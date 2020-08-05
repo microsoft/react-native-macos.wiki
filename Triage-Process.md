@@ -1,0 +1,59 @@
+# Goals
+
+What are our goals for triaging incoming issues?
+
+1) Groom a backlog of actionable issues
+2) Engage with the community and respond to feedback
+3) Make connections between efforts/engineers
+4) Grow knowledge that spans the entire product (bring teams together) and related products (Windows etc.)
+
+We also do our best to align with [issue management practices](https://github.com/facebook/react-native/wiki/Triaging-GitHub-Issues) from Facebook's react-native repo (and we participate in both) so that people have a consistent experience moving between RN, RNW, and RNM.
+
+# Assignee
+
+If an issue is assigned to someone it is assumed that that person is currently working on that issue, they plan to in the next couple weeks, or they have the next "action" on that issue.
+
+Contact the current assignee before working on an issue to prevent duplicated effort. If you are no longer working on one of your assigned issues you should unassign yourself (leave a note so that the next person can pick up where you left off).
+
+To find issues assigned to you across all your github repros you can visit [here](https://github.com/issues/assigned).
+
+# Triage Process
+
+For every issue labeled [Needs Triage](https://github.com/microsoft/react-native-macos/issues?q=label%3A%22Needs%3A+Triage+%3Amag%3A%22) we apply this process:
+
+1. Is the issue unclear?
+    - Didn't specify version/environment information? [Needs: Environment Info](https://github.com/microsoft/react-native-macos/issues?q=label%3A%22Needs%3A+Environment+Info%22)
+    - On an older version? [Needs: Verify on Latest Version](https://github.com/microsoft/react-native-macos/issues?q=label%3A%22Needs%3A+Verify+on+Latest+Version%22+)
+    - A general Windows question? [Resolution: For Stack Overflow](https://github.com/microsoft/react-native-macos/labels/Resolution%3A%20For%20StackOverflow) (this will close the issue)
+    - Need other fundamental information?
+      - @ mention the author and ask clarifying questions
+      - Add [Needs: Author Feedback](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Author%20Feedback) label (these will return as [Needs: Attention](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Attention%20%3Awave%3A))
+2. Labels
+    - [bug](https://github.com/microsoft/react-native-macos/labels/bug) | [enhancement](https://github.com/microsoft/react-native-macos/labels/enhancement) | [question](https://github.com/microsoft/react-native-macos/labels/question)
+    - Community interaction labels
+	   - [good first issue](https://github.com/microsoft/react-native-macos/labels/good%20first%20issue)
+	   - [help wanted](https://github.com/microsoft/react-native-macos/labels/help%20wanted)
+3. Milestone
+    - All triaged issues should be assigned a milestone. If the work is not scheduled then assign the [Backlog](https://github.com/microsoft/react-native-macos/milestone/21) milestone.
+4. Project
+    - Assign to a project board if appropriate (grouped set of related work)
+5. Assign
+    - If someone should look at this immediately, in the next block of work (1-2 weeks), or they have the next action, assign to them
+    - Leave unassigned to leave in the general poachable/backlog
+6. Remove [Needs Triage](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Triage%20%3Amag%3A) label
+	
+## Triage order
+1. [Needs Triage](https://github.com/microsoft/react-native-macos/issues?q=label%3A%22Needs%3A+Triage+%3Amag%3A%22)
+1. [Needs Attention](https://github.com/microsoft/react-native-macos/issues?q=label%3A%22Needs%3A+Attention+%3Awave%3A%22).
+
+# Bot Rules
+
+- All new issues are labeled [Needs Triage](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Triage%20%3Amag%3A).
+- If an issue with [Needs: Author Feedback](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Author%20Feedback) receives a comment from the author it changes to [Needs: Attention](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Attention%20%3Awave%3A).
+- Issues without activity for 7 days with [Needs: Author Feedback](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Author%20Feedback) (or PRs with 'Changes Requested') receive a warning and are labeled [no-recent-activity](https://github.com/microsoft/react-native-macos/labels/no-recent-activity).
+  - These will be closed after 14 days.
+  - On any activity [no-recent-activity](https://github.com/microsoft/react-native-macos/labels/no-recent-activity) is removed
+- Issues labeled [Needs: Environment Info](https://github.com/microsoft/react-native-macos/issues?q=label%3A%22Needs%3A+Environment+Info%22) will get a response with steps for how  to add environment information and will be labeled [Needs: Author Feedback](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Author%20Feedback).
+- Issues labeled [Needs: Verify on Latest Version](https://github.com/microsoft/react-native-macos/issues?q=label%3A%22Needs%3A+Verify+on+Latest+Version%22+) will get a response with information on version compatibility and will be labeled [Needs: Author Feedback](https://github.com/microsoft/react-native-macos/labels/Needs%3A%20Author%20Feedback).
+- Issues labeled [Resolution: For Stack Overflow](https://github.com/microsoft/react-native-macos/labels/Resolution%3A%20For%20StackOverflow) will get a response with a redirection link and will be closed.
+- PRs labeled [AutoMerge](https://github.com/microsoft/react-native-macos/labels/AutoMerge) will be merged if all checks are met (minimum 60 minutes opened, squash merge, deletes branch).
